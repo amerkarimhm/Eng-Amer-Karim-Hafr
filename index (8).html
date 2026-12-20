@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حفر · حاسبة الحفر والردم والنقل — Eng Amer Karim</title>
+<meta name="description" content="حاسبة أعمال حفر: حجم الحفر الصافي، الحجم بعد الانتفاش، حجم الردم، الصافي اللي يتشال، عدد نقلات القلاب، مدة التنفيذ، وميل الجوانب. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="حفر · حاسبة الحفر والردم والنقل — Eng Amer Karim">
+<meta property="og:description" content="الطول والعرض والعمق — وكام نقلة تطلع من الحفرة.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Hafr/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#swell">الانتفاش</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">مدني · أعمال ترابية</div>
+        <h1>حفر — حاسبة الحفر والردم والنقل</h1>
+        <p class="lead">اكتب أبعاد الحفرة ونوع التربة، والحاسبة تطلع حجم الحفر الصافي، والحجم بعد الانتفاش، وحجم الردم المطلوب، والصافي اللي لازم يطلع من الموقع، وعدد نقلات القلاب، ومدة التنفيذ، وعرض الحفرة عند السطح بعد الميل الجانبي.</p>
+        <div class="chips">
+          <span class="chip">حجم الحفر</span>
+          <span class="chip">الانتفاش</span>
+          <span class="chip">نقلات القلاب</span>
+          <span class="chip">الميل الجانبي</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="مقطع في حفرة بميول جانبية وكومة ناتج وقلاب">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a3d2c"/><stop offset="1" stop-color="#2a2318"/>
+            </linearGradient>
+            <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#3a3122" stroke-width="2"/>
+            </pattern>
+            <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#152029"/><stop offset="1" stop-color="#0e161c"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="url(#gSky)"/>
+          <g id="gSoil"></g>
+          <g id="gPit"></g>
+          <g id="gProps"></g>
+          <g id="gDims"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>مقطع عرضي</b>الرسم بمقياس تخطيطي</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات الحفرة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="trench">خندق مواسير</button>
+      <button type="button" data-p="footing">حفر قاعدة</button>
+      <button type="button" data-p="basement">قبو صغير</button>
+      <button type="button" data-p="tank">حفرة خزان</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="len">الطول — م</label>
+        <div class="row"><input type="range" id="len" min="0.5" max="30" step="0.1" value="6"><input type="number" id="lenN" min="0.5" max="30" step="0.1" value="6"><span class="val" id="lenV">٦٫٠</span></div>
+      </div>
+      <div class="f">
+        <label for="wid">العرض من أسفل — م</label>
+        <div class="row"><input type="range" id="wid" min="0.3" max="20" step="0.1" value="4"><input type="number" id="widN" min="0.3" max="20" step="0.1" value="4"><span class="val" id="widV">٤٫٠</span></div>
+        <span class="hint">العرض عند قاع الحفرة، مش عند السطح.</span>
+      </div>
+
+      <div class="f">
+        <label for="dep">العمق — م</label>
+        <div class="row"><input type="range" id="dep" min="0.3" max="8" step="0.1" value="2"><input type="number" id="depN" min="0.3" max="8" step="0.1" value="2"><span class="val" id="depV">٢٫٠</span></div>
+      </div>
+      <div class="f">
+        <label for="soil">نوع التربة</label>
+        <select id="soil">
+          <option value="sand">رملية — انتفاش ١٠٪ · ميل ١:٠٫٥</option>
+          <option value="clay" selected>طينية — انتفاش ٢٥٪ · ميل ١:٠٫٧٥</option>
+          <option value="rock">صلبة/طفلة — انتفاش ٤٠٪ · ميل ١:٠٫٢٥</option>
+        </select>
+      </div>
+
+      <div class="f">
+        <label for="back">نسبة الردم من نفس الناتج — ٪</label>
+        <div class="row"><input type="range" id="back" min="0" max="100" step="5" value="60"><input type="number" id="backN" min="0" max="100" step="5" value="60"><span class="val" id="backV">٦٠٪</span></div>
+        <span class="hint">اللي هيرجع مكانه بعد ما الشغل يخلص. الباقي بيطلع من الموقع.</span>
+      </div>
+      <div class="f">
+        <label for="truck">سعة القلاب — م³</label>
+        <div class="row"><input type="range" id="truck" min="2" max="20" step="1" value="8"><input type="number" id="truckN" min="2" max="20" step="1" value="8"><span class="val" id="truckV">٨</span></div>
+        <span class="hint">القلاب الصغير ٤–٦ م³، الكبير ١٠–٢٠ م³.</span>
+      </div>
+
+      <div class="f">
+        <label for="rate">معدل الحفر اليومي — م³/يوم</label>
+        <div class="row"><input type="range" id="rate" min="10" max="300" step="5" value="60"><input type="number" id="rateN" min="10" max="300" step="5" value="60"><span class="val" id="rateV">٦٠</span></div>
+        <span class="hint">حفر يدوي ٨–١٥ م³/يوم، حفار صغير ٦٠–١٢٠.</span>
+      </div>
+      <div class="f">
+        <label for="fill">معامل ردم مرصوص</label>
+        <div class="row"><input type="range" id="fill" min="0.8" max="1.3" step="0.05" value="1.1"><input type="number" id="fillN" min="0.8" max="1.3" step="0.05" value="1.1"><span class="val" id="fillV">١٫١٠</span></div>
+        <span class="hint">التراب المفكوك بينكمش لما يترص، فمحتاج كمية أكبر شوية.</span>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">حجم الحفر (بالميول)</div><div class="v" id="oV">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">الحجم بعد الانتفاش</div><div class="v" id="oVl">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">حجم الردم (مرصوص)</div><div class="v" id="oVb">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">الصافي اللي يطلع من الموقع</div><div class="v" id="oNet">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">عدد نقلات القلاب</div><div class="v" id="oTrips">—<span class="u"> نقلة</span></div></div>
+      <div class="kpi"><div class="k">مدة التنفيذ</div><div class="v" id="oDays">—<span class="u"> يوم</span></div></div>
+      <div class="kpi"><div class="k">عرض الحفرة عند السطح</div><div class="v" id="oTop">—<span class="u"> م</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على حفرة مستطيلة بميول جانبية ثابتة حسب نوع التربة. الأرقام تقديرية للتخطيط، وأي حفر عميق لازم يتحدد بميوله من تقرير تربة واشتراطات السلامة.</div>
+  </section>
+
+  <section class="blk" id="swell">
+    <h2>الانتفاش والردم — أهم رقمين في الشغل</h2>
+    <p class="muted">التراب في الأرض مضغوط بطبيعته. أول ما تحفره بيفك ويزيد حجمه — ده «الانتفاش». فلو حفرت ٤٨ م³ طين، هتطلع ٦٠ م³ تراب مفكوك لازم تشيلهم. وبعدين جزء من التراب بيرجع ردم، وبيترص فيرجع يقل حجمه تاني. اللي بيفضل هو اللي بيتشال بقلاب.</p>
+    <div class="panel" style="padding:6px 14px 14px;margin-top:12px">
+      <table class="dt" id="swellTbl">
+        <thead><tr><th>البند</th><th>القيمة</th><th>إزاي طلعت</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>حجم الحفر:</b> الطول × العرض عند القاع × العمق. دي الأبعاد اللي بتتحفر فعلاً.</li>
+      <li><b>الانتفاش:</b> الحجم المفكوك = الحجم الصافي × معامل الانتفاش (رمل ١٫١٠ · طين ١٫٢٥ · صلب ١٫٤٠).</li>
+      <li><b>الردم:</b> حجم الردم المرصوص = الحجم الصافي × نسبة الردم، والمفكوك اللي بيحتاجه = الردم × معامل الردم المرصوص.</li>
+      <li><b>الصافي المتحرك:</b> الحجم المفكوك − المفكوك اللي بيرجع ردم = اللي بيتشال بقلاب.</li>
+      <li><b>النقلات:</b> الصافي ÷ سعة القلاب، وبنقرّب لفوق لأن النقلة الأخيرة بتبقى نص فاضية.</li>
+      <li><b>الميل الجانبي:</b> عرض السطح = العرض من أسفل + ٢ × العمق × نسبة الميل. الميل بيحمي جوانب الحفر من الانهيار.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه بحسب العرض من القاع مش من السطح؟</summary><p>لأن اللي بيتحفر فعلاً هو مساحة القاع، والميول بتزيد الحجم فوق. الأبعاد في المقايسة بتتكتب عند القاع، والمقاول بيحسب الميول لوحده.</p></details>
+    <details><summary>الانتفاش معناه إن التراب بيزيد؟</summary><p>الحجم اللي بيتشال بيزيد فعلاً لأن التراب بيفك، لكن وزنه هو هو تقريباً. عشان كده النقل بيتحسب بالمتر المكعب المفكوك، والردم بيتحسب بالمرصوص.</p></details>
+    <details><summary>أقدر أستخدم نفس التراب في الردم؟</summary><p>جزء منه بس. التربة الطينية بتترص بصعوبة، والردم الحول الأساسات محتاج تربة مختارة وطبقات مرصوصة. الحاسبة بتفترض إن نسبة الردم من نفس الناتج هي اللي انت كتبتها.</p></details>
+    <details><summary>ليه الميل بيقل في التربة الصلبة؟</summary><p>التربة المتماسكة بتقف على ميل أكبر من غير انهيار، فبتوفر حفر ونقل. الرمل لازم ميل لطيف أو تدعيم، وإلا الجوانب تنهار.</p></details>
+    <details><summary>الحساب ده يشمل التكلفة؟</summary><p>لأ، الأرقام هندسية بس: أحجام ونقلات وأيام. التكلفة بتتحدد بسعر المتر المكعب ونقلة القلاب حسب المنطقة والمقاول.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة الحفر والردم والنقل</div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+var SOIL={sand:{bulk:1.10,slope:0.50,name:"رملية"},clay:{bulk:1.25,slope:0.75,name:"طينية"},rock:{bulk:1.40,slope:0.25,name:"صلبة"}};
+
+function compute(){
+  var L=num("lenN"), W=num("widN"), D=num("depN");
+  var s=SOIL[$("soil").value]||SOIL.clay;
+  var back=num("backN")/100, truck=Math.max(1,num("truckN")), rate=Math.max(1,num("rateN")), fill=num("fillN");
+  var topW=W+2*D*s.slope;
+  var topL=L+2*D*s.slope;
+  var Vbox=L*W*D;
+  var Ab=L*W, At=topL*topW;
+  var Am=((L+topL)/2)*((W+topW)/2);
+  var V=Math.max(Vbox, (D/6)*(Ab+4*Am+At));
+  var Vloose=V*s.bulk;
+  var Vb=V*back;
+  var backLoose=Vb*fill;
+  var net=Math.max(0, Vloose-backLoose);
+  var deficit=Math.max(0, backLoose-Vloose);
+  var trips=Math.ceil(net/truck);
+  var days=Math.ceil(V/rate);
+  var o={L:L,W:W,D:D,bulk:s.bulk,slope:s.slope,soil:s.name,back:back,truck:truck,rate:rate,fill:fill,
+    V:V,Vbox:Vbox,Ab:Ab,Am:Am,At:At,Vloose:Vloose,Vb:Vb,backLoose:backLoose,net:net,deficit:deficit,trips:trips,days:days,topW:topW,topL:topL};
+  window.__hafr=o;
+
+  $("oV").innerHTML=ar(V,2)+'<span class="u"> م³</span>';
+  $("oVl").innerHTML=ar(Vloose,2)+'<span class="u"> م³</span>';
+  $("oVb").innerHTML=ar(Vb,2)+'<span class="u"> م³</span>';
+  $("oNet").innerHTML=ar(net,2)+'<span class="u"> م³</span>';
+  $("oTrips").innerHTML=ar(trips,0)+'<span class="u"> نقلة</span>';
+  $("oDays").innerHTML=ar(days,0)+'<span class="u"> يوم</span>';
+  $("oTop").innerHTML=ar(topW,2)+'<span class="u"> م</span>';
+  var st=$("oState"), note=$("note");
+  if(deficit>0.01){
+    st.textContent="محتاج ردم من بره";
+    st.style.color="#f0b429";
+    note.className="note";
+    note.textContent="الردم المطلوب أكبر من ناتج الحفر: محتاج "+ar(deficit,2)+" م³ مفكوك من بره الموقع، ومعاك "+ar(net,2)+" م³ زيادة تطلع بقلاب.";
+  } else {
+    st.textContent = net>0.01? "سليم" : "مفيش ناتج يطلع";
+    st.style.color="#8ff0b8";
+    note.className="note";
+    note.textContent="من "+ar(Vloose,2)+" م³ مفكوك، بيرجع "+ar(backLoose,2)+" م³ ردم، و"+ar(net,2)+" م³ بتطلع بقلاب ("+ar(trips,0)+" نقلة).";
+  }
+  $("sbadge").className="sbadge";
+  $("sbadge").textContent=ar(V,1)+" م³ · "+ar(trips,0)+" نقلة";
+  drawScene(o);
+  drawTable(o);
+}
+
+var gSoil=$("gSoil"), gPit=$("gPit"), gProps=$("gProps"), gDims=$("gDims"), gLabels=$("gLabels");
+function drawScene(o){
+  gSoil.textContent=""; gPit.textContent=""; gProps.textContent=""; gDims.textContent=""; gLabels.textContent="";
+  var groundY=132, cx=210;
+  var k=Math.min(24, 300/Math.max(o.topW,2));
+  var depthPx=Math.max(26, Math.min(120, o.D*k*1.4));
+  var topHalf=Math.max(24, o.topW*k/2), botHalf=Math.max(14, o.W*k/2);
+  var botY=groundY+depthPx;
+  gSoil.appendChild(el("rect",{x:0,y:groundY,width:460,height:320-groundY,fill:"url(#gSoil)"}));
+  gSoil.appendChild(el("rect",{x:0,y:groundY,width:460,height:320-groundY,fill:"url(#hatch)",opacity:".5"}));
+  gSoil.appendChild(el("line",{x1:0,y1:groundY,x2:460,y2:groundY,stroke:"#7a6a4f","stroke-width":"2"}));
+  var d="M"+(cx-topHalf)+" "+groundY+" L"+(cx-botHalf)+" "+botY+" L"+(cx+botHalf)+" "+botY+" L"+(cx+topHalf)+" "+groundY+" Z";
+  gPit.appendChild(el("path",{d:d,fill:"#0d1319",stroke:"#8a7654","stroke-width":"1.6"}));
+  gPit.appendChild(el("path",{d:d,fill:"url(#hatch)",opacity:".25"}));
+  /* spoil pile on the right */
+  var px=cx+topHalf+14;
+  var pw=Math.max(22, Math.min(Math.min(96, 18+o.net*1.6), Math.max(22, 372-px)));
+  var ph=Math.max(16, Math.min(74, 12+o.net*0.9));
+  gProps.appendChild(el("path",{d:"M"+px+" "+groundY+" L"+(px+pw/2)+" "+(groundY-ph)+" L"+(px+pw)+" "+groundY+" Z",fill:"#3a3122",stroke:"#7a6a4f","stroke-width":"1.2"}));
+  /* truck */
+  var tx=382, ty=groundY-22;
+  {
+    gProps.appendChild(el("rect",{x:tx,y:ty,width:"44",height:"16",rx:"2",fill:"#2b3d4a",stroke:"#6b8697","stroke-width":"1.2"}));
+    gProps.appendChild(el("rect",{x:tx+44,y:ty+4,width:"12",height:"12",rx:"2",fill:"#2b3d4a",stroke:"#6b8697","stroke-width":"1.2"}));
+    gProps.appendChild(el("circle",{cx:tx+10,cy:ty+17,r:"3.6",fill:"#0d1319",stroke:"#8fa3b0","stroke-width":"1"}));
+    gProps.appendChild(el("circle",{cx:tx+38,cy:ty+17,r:"3.6",fill:"#0d1319",stroke:"#8fa3b0","stroke-width":"1"}));
+  }
+  /* dimension: depth at the left of the pit */
+  var dx=cx-topHalf-16;
+  gDims.appendChild(el("line",{x1:dx,y1:groundY,x2:dx,y2:botY,stroke:"#f0b429","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:dx-4,y1:groundY,x2:dx+4,y2:groundY,stroke:"#f0b429","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:dx-4,y1:botY,x2:dx+4,y2:botY,stroke:"#f0b429","stroke-width":"1"}));
+  /* dimension: top width */
+  var twY=groundY-24;
+  gDims.appendChild(el("line",{x1:cx-topHalf,y1:twY,x2:cx+topHalf,y2:twY,stroke:"#6aa9ff","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:cx-topHalf,y1:twY-4,x2:cx-topHalf,y2:twY+4,stroke:"#6aa9ff","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:cx+topHalf,y1:twY-4,x2:cx+topHalf,y2:twY+4,stroke:"#6aa9ff","stroke-width":"1"}));
+  function lab(x,y,txt,fill,size,anchor,rot){
+    var t=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    if(rot) t.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+    t.textContent=txt; gLabels.appendChild(t); return t;
+  }
+  lab(cx, twY-9, ar(o.topW,2)+" م عند السطح","#9fc7ff","10.5");
+  lab(dx-8, (groundY+botY)/2, ar(o.D,2)+" م","#ffd08a","10.5","middle",true);
+  lab(cx, botY-10, ar(o.V,1)+" م³","#dff0f7","11");
+  lab(px+pw/2, groundY-ph-7, ar(o.net,1)+" م³","#cbb894","9.5");
+  lab(120, 40, "التربة: "+o.soil+" · ميل ١:"+ar(o.slope,2),"#8fa3b0","10");
+}
+
+function drawTable(o){
+  var tb=$("swellTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["حجم الصندوق (بدون ميول)", ar(o.Vbox,2)+" م³", "الطول × العرض عند القاع × العمق"],
+    ["حجم الحفر الفعلي (بالميول)", ar(o.V,2)+" م³", "(العمق÷٦) × (القاع + ٤×المتوسط + السطح) — متوسط المقاطع"],
+    ["مساحة القاع / المتوسط / السطح", ar(o.Ab,2)+" / "+ar(o.Am,2)+" / "+ar(o.At,2)+" م²", "السطح = القاع + الميل على الجوانب"],
+    ["معامل الانتفاش", "×"+ar(o.bulk,2), "تربة "+o.soil],
+    ["الحجم المفكوك", ar(o.Vloose,2)+" م³", "حجم الحفر الفعلي × معامل الانتفاش"],
+    ["نسبة الردم", ar(o.back*100,0)+"٪", "من حجم الحفر الفعلي"],
+    ["الردم المرصوص (مكانه)", ar(o.Vb,2)+" م³", "حجم الحفر × نسبة الردم"],
+    ["المفكوك اللي بيرجع ردم", ar(o.backLoose,2)+" م³", "الردم × معامل الرص "+ar(o.fill,2)],
+    ["الصافي اللي يطلع من الموقع", ar(o.net,2)+" م³ مفكوك", o.net>0.01? "المفكوك ناقص المفكوك اللي بيرجع ردم" : "مفيش فايض"],
+    ["عدد النقلات", ar(o.trips,0)+" نقلة", "الصافي المفكوك ÷ قلاب "+ar(o.truck,0)+" م³ (تقريب لفوق)"],
+    ["مدة الحفر", ar(o.days,0)+" يوم", "بمعدل "+ar(o.rate,0)+" م³/يوم"],
+    ["عرض الحفرة عند السطح", ar(o.topW,2)+" م", "العرض + ٢ × العمق × الميل"],
+    ["طول الحفرة عند السطح", ar(o.topL,2)+" م", "الطول + ٢ × العمق × الميل"]
+  ];
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+
+function pair(rid,nid,vid,dec,pct){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec)+(pct?"٪":"");
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+  return set;
+}
+pair("len","lenN","lenV",2); pair("wid","widN","widV",2); pair("dep","depN","depV",2);
+pair("back","backN","backV",0,true); pair("truck","truckN","truckV",0);
+pair("rate","rateN","rateV",0); pair("fill","fillN","fillV",2);
+$("soil").addEventListener("change",function(){ compute(); beep(520,.07,.04); });
+
+var PRESETS={
+  trench:{len:12,wid:0.8,dep:1.5,soil:"sand",back:90,truck:6,rate:40,fill:1.1},
+  footing:{len:3,wid:2.4,dep:1.8,soil:"clay",back:80,truck:6,rate:35,fill:1.1},
+  basement:{len:10,wid:8,dep:3,soil:"clay",back:20,truck:10,rate:120,fill:1.15},
+  tank:{len:4,wid:3,dep:2.5,soil:"rock",back:40,truck:8,rate:45,fill:1.1}
+};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    [["len","lenV",2],["wid","widV",2],["dep","depV",2],["back","backV",0],["truck","truckV",0],["rate","rateV",0],["fill","fillV",2]].forEach(function(t){
+      $(t[0]).value=p[t[0]]; $(t[0]+"N").value=p[t[0]];
+      var v=$(t[1]); if(v) v.textContent=ar(p[t[0]],t[2])+(t[0]==="back"?"٪":"");
+    });
+    $("soil").value=p.soil;
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
